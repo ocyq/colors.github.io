@@ -255,37 +255,6 @@
       }
     }
 
-    .hero__hint {
-      position: absolute;
-      bottom: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 5;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      background: rgba(255, 255, 255, .85);
-      backdrop-filter: blur(10px);
-      border-radius: 999px;
-      font-size: .78rem;
-      font-weight: 700;
-      color: var(--muted);
-      box-shadow: var(--shadow);
-      pointer-events: none;
-      white-space: nowrap;
-    }
-    .hero__hint-arrow {
-      display: inline-block;
-      color: var(--purple);
-      font-family: 'Manrope', sans-serif;
-      animation: nudge 2s ease-in-out infinite;
-    }
-    @keyframes nudge {
-      0%, 100% { transform: translateX(0); }
-      50%      { transform: translateX(4px); }
-    }
-
     /* Планшеты */
     @media (max-width: 900px) {
       .hero__inner { grid-template-columns: 1fr; }
@@ -326,7 +295,6 @@
         animation: none;
         transform: rotate(var(--start)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--start)));
       }
-      .hero__hint-arrow { animation: none; }
     }
 
     /* ---------- SECTION BASE ---------- */
@@ -896,10 +864,6 @@
         <a class="orb orb--4" href="#horoscope" data-key="green" aria-label="Зелёный — прогноз на сегодня">Зелёный</a>
         <a class="orb orb--5" href="#horoscope" data-key="blue" aria-label="Синий — прогноз на сегодня">Синий</a>
         <a class="orb orb--6" href="#horoscope" data-key="purple" aria-label="Фиолетовый — прогноз на сегодня">Фиолетовый</a>
-
-        <p class="hero__hint">
-          <span class="hero__hint-arrow">→</span> Кружки кликабельны
-        </p>
       </div>
     </div>
   </header>
