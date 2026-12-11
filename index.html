@@ -124,7 +124,7 @@
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: 1.15fr .85fr;
+      grid-template-columns: 1.05fr .95fr;
       gap: 40px;
       align-items: center;
     }
@@ -192,38 +192,141 @@
       box-shadow: var(--shadow);
     }
 
-    /* Hero illustration */
+    /* ---------- HERO ART / ORBIT ---------- */
     .hero__art {
+      --orbit-radius: 165px;
+      --orbit-period: 60s;
       position: relative;
-      height: 380px;
+      height: 560px;
       display: grid;
       place-items: center;
     }
     .orb {
       position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--size);
+      height: var(--size);
+      margin-top: calc(-0.5 * var(--size));
+      margin-left: calc(-0.5 * var(--size));
       border-radius: 50%;
       display: grid;
       place-items: center;
+      padding: 8px;
+      box-sizing: border-box;
       color: #fff;
       font-weight: 700;
-      font-size: .82rem;
+      font-size: .75rem;
+      line-height: 1.15;
       text-align: center;
+      hyphens: auto;
+      word-break: break-word;
+      text-decoration: none;
       box-shadow: var(--shadow-lg);
-      animation: float 6s ease-in-out infinite;
+      cursor: pointer;
+      transition: filter .25s, box-shadow .25s;
+      animation: orbit var(--orbit-period) linear infinite;
+      will-change: transform;
     }
-    .orb--1 { width: 120px; height: 120px; background: var(--red);    top: 6%;  left: 4%;  animation-delay: 0s; }
-    .orb--2 { width: 96px;  height: 96px;  background: var(--orange); top: 40%; left: 42%; animation-delay: .8s; }
-    .orb--3 { width: 110px; height: 110px; background: var(--yellow); top: 0;   right: 10%; color: #6b5200; animation-delay: 1.6s; }
-    .orb--4 { width: 130px; height: 130px; background: var(--green);  bottom: 6%; left: 8%;  animation-delay: .4s; }
-    .orb--5 { width: 100px; height: 100px; background: var(--blue);   bottom: 0;  right: 6%; animation-delay: 1.2s; }
-    .orb--6 { width: 84px;  height: 84px;  background: var(--purple); top: 48%; right: 34%; animation-delay: 2s; }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-14px); }
+    .orb:hover {
+      filter: brightness(1.08) saturate(1.05);
+      box-shadow: 0 26px 60px rgba(27, 31, 42, .22);
     }
+    .orb:focus-visible {
+      outline: 3px solid rgba(27, 31, 42, .45);
+      outline-offset: 4px;
+    }
+    .hero__art:focus-within .orb {
+      animation-play-state: paused;
+    }
+    .orb--1 { --size: 104px; --start: 0deg;   background: var(--red); }
+    .orb--2 { --size: 94px;  --start: 60deg;  background: var(--orange); }
+    .orb--3 { --size: 100px; --start: 120deg; background: var(--yellow); color: #6b5200; }
+    .orb--4 { --size: 110px; --start: 180deg; background: var(--green); }
+    .orb--5 { --size: 96px;  --start: 240deg; background: var(--blue); }
+    .orb--6 { --size: 92px;  --start: 300deg; background: var(--purple); }
+
+    @keyframes orbit {
+      from {
+        transform: rotate(var(--start)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--start)));
+      }
+      to {
+        transform: rotate(calc(var(--start) + 360deg)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--start) - 360deg));
+      }
+    }
+
+    .hero__hint {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .hero__hint-arrow {
+      display: inline-block;
+      color: var(--purple);
+      font-family: 'Manrope', sans-serif;
+      animation: nudge 2s ease-in-out infinite;
+    }
+    @keyframes nudge {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(4px); }
+    }
+
+    /* Планшеты */
     @media (max-width: 900px) {
       .hero__inner { grid-template-columns: 1fr; }
-      .hero__art { height: 320px; max-width: 420px; margin: 0 auto; width: 100%; }
+      .hero__art {
+        --orbit-radius: 140px;
+        height: 500px;
+        max-width: 420px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .orb { font-size: .7rem; padding: 7px; }
+      .orb--1 { --size: 88px; }
+      .orb--2 { --size: 80px; }
+      .orb--3 { --size: 84px; }
+      .orb--4 { --size: 92px; }
+      .orb--5 { --size: 82px; }
+      .orb--6 { --size: 78px; }
+    }
+
+    /* Телефоны — крупные кружки, орбита сжимается пропорционально */
+    @media (max-width: 600px) {
+      .hero__art {
+        --orbit-radius: min(120px, 32vw);
+        height: calc(min(240px, 64vw) + 160px);
+        max-width: none;
+      }
+      .orb { font-size: clamp(.62rem, 2.6vw, .8rem); padding: 6px; }
+      .orb--1 { --size: min(96px, 26vw); }
+      .orb--2 { --size: min(86px, 23vw); }
+      .orb--3 { --size: min(92px, 25vw); }
+      .orb--4 { --size: min(100px, 27vw); }
+      .orb--5 { --size: min(88px, 24vw); }
+      .orb--6 { --size: min(84px, 22.5vw); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb {
+        animation: none;
+        transform: rotate(var(--start)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--start)));
+      }
+      .hero__hint-arrow { animation: none; }
     }
 
     /* ---------- SECTION BASE ---------- */
@@ -440,13 +543,11 @@
       width: 100%;
       justify-content: center;
       margin-top: 6px;
-      font-variant-emoji: text;
     }
     .horo__random-arrow {
       font-family: 'Manrope', sans-serif;
       font-size: 1.1em;
       line-height: 1;
-      font-variant-emoji: text;
     }
     .horo__card {
       position: relative;
@@ -729,6 +830,24 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    .footer__views {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: .8rem;
+      letter-spacing: .02em;
+      color: #c9d0e3;
+    }
+    .footer__views-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #7bf0b0;
+      box-shadow: 0 0 0 3px rgba(123, 240, 176, .18);
+    }
     @media (max-width: 760px) {
       .footer__grid { grid-template-columns: 1fr; }
     }
@@ -770,13 +889,17 @@
         </div>
       </div>
 
-      <div class="hero__art" aria-hidden="true">
-        <div class="orb orb--1">Красный</div>
-        <div class="orb orb--2">Оранж.</div>
-        <div class="orb orb--3">Жёлтый</div>
-        <div class="orb orb--4">Зелёный</div>
-        <div class="orb orb--5">Синий</div>
-        <div class="orb orb--6">Фиол.</div>
+      <div class="hero__art">
+        <a class="orb orb--1" href="#horoscope" data-key="red" aria-label="Красный — прогноз на сегодня">Красный</a>
+        <a class="orb orb--2" href="#horoscope" data-key="orange" aria-label="Оранжевый — прогноз на сегодня">Оранжевый</a>
+        <a class="orb orb--3" href="#horoscope" data-key="yellow" aria-label="Жёлтый — прогноз на сегодня">Жёлтый</a>
+        <a class="orb orb--4" href="#horoscope" data-key="green" aria-label="Зелёный — прогноз на сегодня">Зелёный</a>
+        <a class="orb orb--5" href="#horoscope" data-key="blue" aria-label="Синий — прогноз на сегодня">Синий</a>
+        <a class="orb orb--6" href="#horoscope" data-key="purple" aria-label="Фиолетовый — прогноз на сегодня">Фиолетовый</a>
+
+        <p class="hero__hint">
+          <span class="hero__hint-arrow">→</span> Кружки кликабельны
+        </p>
       </div>
     </div>
   </header>
@@ -1077,6 +1200,10 @@
       </div>
       <div class="footer__bottom">
         <span>© 2026 · Информационный сайт «Психология цвета»</span>
+        <span class="footer__views">
+          <span class="footer__views-dot"></span>
+          <img src="https://hitscounter.dev/api/count?url=https://ocyq.github.io/&style=flat&label=Просмотров" alt="Просмотры" style="height: 20px;" />
+        </span>
         <span>Сделано в рамках школьного проекта</span>
       </div>
     </div>
@@ -1207,6 +1334,15 @@
         next = keys[Math.floor(Math.random() * keys.length)];
       }
       renderHoro(next);
+    });
+
+    // Клик по кружку на главной → выбираем цвет в гороскопе и скроллим к нему
+    document.querySelectorAll('.orb[data-key]').forEach(orb => {
+      orb.addEventListener('click', (e) => {
+        e.preventDefault();
+        renderHoro(orb.dataset.key);
+        document.getElementById('horoscope').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
 
     renderHoro('green');
