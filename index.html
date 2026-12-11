@@ -395,6 +395,193 @@
       color: var(--muted);
     }
 
+    /* ---------- HOROSCOPE ---------- */
+    .horo {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .horo__picker {
+      display: grid;
+      gap: 10px;
+    }
+    .horo__chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      font-family: inherit;
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .horo__chip:hover { transform: translateX(4px); }
+    .horo__chip.is-active {
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    .horo__dot {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--accent);
+      box-shadow: 0 4px 10px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .horo__random {
+      width: 100%;
+      justify-content: center;
+      margin-top: 6px;
+      font-variant-emoji: text;
+    }
+    .horo__random-arrow {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.1em;
+      line-height: 1;
+      font-variant-emoji: text;
+    }
+    .horo__card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 34px;
+      box-shadow: var(--shadow-lg);
+      border-top: 8px solid var(--accent);
+      transition: border-color .3s;
+    }
+    .horo__card::after {
+      content: "";
+      position: absolute;
+      width: 300px; height: 300px;
+      top: -120px; right: -100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+    .horo__card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .horo__card-head .horo__dot { width: 44px; height: 44px; }
+    .horo__label {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .horo__card-head h3 { font-size: 1.35rem; }
+
+    .horo__mood {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .horo__mood-label {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--accent) 18%, #fff);
+      color: color-mix(in srgb, var(--accent) 80%, #000);
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+    .horo__mood-text {
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink);
+      font-size: .97rem;
+    }
+
+    .horo__forecast {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      font-size: .98rem;
+      margin-bottom: 22px;
+      max-width: 620px;
+    }
+    .horo__bars {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+    }
+    .horo__bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .horo__bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #eef0f7;
+      overflow: hidden;
+    }
+    .horo__bar-fill {
+      width: 0;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 60%, #fff), var(--accent));
+      transition: width .7s cubic-bezier(.2, .8, .2, 1);
+    }
+    .horo__tips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .horo__tip {
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: .9rem;
+      color: var(--ink);
+    }
+    .horo__tip--do { background: color-mix(in srgb, var(--green) 12%, #fff); }
+    .horo__tip--warn { background: color-mix(in srgb, var(--red) 11%, #fff); }
+    .horo__tip strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: .86rem;
+      letter-spacing: .02em;
+    }
+    .horo__tip--do strong::before { content: "→ "; }
+    .horo__tip--warn strong::before { content: "! "; }
+    @media (max-width: 820px) {
+      .horo { grid-template-columns: 1fr; }
+      .horo__picker { grid-template-columns: 1fr 1fr; }
+      .horo__random { grid-column: 1 / -1; }
+      .horo__tips { grid-template-columns: 1fr; }
+      .horo__card { padding: 26px 22px; }
+    }
+
     /* ---------- RESEARCH ---------- */
     .research {
       background: linear-gradient(180deg, #fff, #f2f4fb);
@@ -465,8 +652,12 @@
       border-radius: 12px;
       background: linear-gradient(135deg, var(--yellow), var(--orange));
       display: grid; place-items: center;
-      font-size: 1.2rem;
       flex-shrink: 0;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      line-height: 1;
     }
     .res-note p { color: var(--muted); font-size: .95rem; }
     @media (max-width: 820px) {
@@ -491,9 +682,13 @@
       width: 54px; height: 54px;
       border-radius: 16px;
       display: grid; place-items: center;
-      font-size: 1.5rem;
       margin-bottom: 18px;
       color: #fff;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -.02em;
+      line-height: 1;
     }
     .rec:nth-child(1) .rec__icon { background: linear-gradient(135deg, #2ecc71, #27ae60); }
     .rec:nth-child(2) .rec__icon { background: linear-gradient(135deg, #f1c40f, #f39c12); }
@@ -551,6 +746,7 @@
       <div class="nav__links">
         <a href="#problem">Проблема</a>
         <a href="#colors">Цвета</a>
+        <a href="#horoscope">Гороскоп</a>
         <a href="#research">Исследование</a>
         <a href="#recommendations">Рекомендации</a>
       </div>
@@ -704,6 +900,49 @@
     </div>
   </section>
 
+  <!-- ================= HOROSCOPE ================= -->
+  <section id="horoscope">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Цветной гороскоп</div>
+        <h2>Какой ты сегодня цвет?</h2>
+        <p>
+          Выбери цвет, который больше всего совпадает с твоим настроением, —
+          и узнай, чего ждать от дня. Прогнозы шуточные, но советы взяты
+          из нашего исследования.
+        </p>
+      </div>
+
+      <div class="horo">
+        <div class="horo__picker">
+          <button class="horo__chip" data-key="red" style="--accent: var(--red);">
+            <span class="horo__dot"></span> Красный
+          </button>
+          <button class="horo__chip" data-key="orange" style="--accent: var(--orange);">
+            <span class="horo__dot"></span> Оранжевый
+          </button>
+          <button class="horo__chip" data-key="yellow" style="--accent: var(--yellow);">
+            <span class="horo__dot"></span> Жёлтый
+          </button>
+          <button class="horo__chip is-active" data-key="green" style="--accent: var(--green);">
+            <span class="horo__dot"></span> Зелёный
+          </button>
+          <button class="horo__chip" data-key="blue" style="--accent: var(--blue);">
+            <span class="horo__dot"></span> Синий
+          </button>
+          <button class="horo__chip" data-key="purple" style="--accent: var(--purple);">
+            <span class="horo__dot"></span> Фиолетовый
+          </button>
+          <button class="btn btn--ghost horo__random" id="horo-random" type="button">
+            <span class="horo__random-arrow">↻</span> Случайный цвет
+          </button>
+        </div>
+
+        <article class="horo__card" id="horo-card" style="--accent: var(--green);"></article>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= RESEARCH ================= -->
   <section id="research" class="research">
     <div class="container">
@@ -762,7 +1001,7 @@
       </div>
 
       <div class="res-note">
-        <div class="res-note__icon">💡</div>
+        <div class="res-note__icon">!</div>
         <p>
           <strong>Вывод.</strong> Спокойные, «некрикливые» цвета средней
           светлоты поддерживают работоспособность лучше, чем насыщенные
@@ -783,25 +1022,25 @@
 
       <div class="recs">
         <article class="rec">
-          <div class="rec__icon">🌿</div>
+          <div class="rec__icon">01</div>
           <h3>Зелёный — основа</h3>
           <p>Используйте зелёные и зеленовато-голубые тона как основной фон рабочего места и кабинета.</p>
         </article>
 
         <article class="rec">
-          <div class="rec__icon">☀️</div>
+          <div class="rec__icon">02</div>
           <h3>Тёплые — точечно</h3>
           <p>Жёлтый и оранжевый применяйте аккуратно — для акцентов и выделения важной информации.</p>
         </article>
 
         <article class="rec">
-          <div class="rec__icon">⛔</div>
+          <div class="rec__icon">03</div>
           <h3>Меньше красного</h3>
           <p>Избегайте больших плоскостей насыщенного красного при долгой умственной работе.</p>
         </article>
 
         <article class="rec">
-          <div class="rec__icon">🖥️</div>
+          <div class="rec__icon">04</div>
           <h3>Учитывайте цифровую среду</h3>
           <p>Применяйте эти правила при оформлении электронных учебных платформ и приложений.</p>
         </article>
@@ -830,6 +1069,7 @@
           <p style="line-height: 2;">
             <a href="#problem" style="color:#c9d0e3;">Социальная проблема</a><br />
             <a href="#colors" style="color:#c9d0e3;">Психология цвета</a><br />
+            <a href="#horoscope" style="color:#c9d0e3;">Цветной гороскоп</a><br />
             <a href="#research" style="color:#c9d0e3;">Результаты исследования</a><br />
             <a href="#recommendations" style="color:#c9d0e3;">Рекомендации</a>
           </p>
@@ -841,6 +1081,136 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    const HOROSCOPE = {
+      red: {
+        name: 'Красный',
+        accent: 'var(--red)',
+        mood: 'боевое — пульс на максимуме, рука сама тянется к телефону',
+        forecast: 'Сегодня ты — главный герой. Деньги придут оттуда, откуда не ждали, — например, из кармана зимней куртки. Контрольная, которой ты боялся, пройдёт бодрее, чем думал, — если не будешь торопиться.',
+        advice: 'Сделай самое сложное дело до обеда, пока энергия на пике.',
+        warning: 'Не спорь с учителем и не пей второй энергетик — перегреешься.',
+        energy: 95, focus: 55, luck: 80
+      },
+      orange: {
+        name: 'Оранжевый',
+        accent: 'var(--orange)',
+        mood: 'тёплое и общительное — хочется поговорить со всем классом сразу',
+        forecast: 'Вселенная сегодня компанейская: случайный разговор в столовой обернётся другом, подсказкой к домашке или идеей для проекта. Деньги — на вкусняшки. Не трать всю стипендию на печенье, оставь на чай.',
+        advice: 'Задай вопрос, который давно хотел задать: сегодня тебе ответят доброжелательно.',
+        warning: 'Не превращай перемену в митинг — урок начнётся без тебя.',
+        energy: 80, focus: 60, luck: 85
+      },
+      yellow: {
+        name: 'Жёлтый',
+        accent: 'var(--yellow)',
+        mood: 'игривое — в голове роятся идеи, и все кажутся гениальными',
+        forecast: 'В голове у тебя сегодня — генератор случайных идей. Одна из них завтра покажется гениальной — запиши её, пока не забыл. Удача поджидает на самой нелюбимой контрольной.',
+        advice: 'Держи под рукой заметки: идеи приходят в самый неподходящий момент.',
+        warning: 'Кислотно-жёлтый — не для долгой учёбы: глаза скажут спасибо, если приглушить.',
+        energy: 75, focus: 70, luck: 90
+      },
+      green: {
+        name: 'Зелёный',
+        accent: 'var(--green)',
+        mood: 'ровное, как у человека, который всё успел и ещё и погулял',
+        forecast: 'Самый продуктивный день недели. Сядешь за уроки — и не заметишь, как закончил. Всё запоминается с первого раза, а дедлайны сами разбегаются по сторонам. Деньги? Скорее накопления, чем траты.',
+        advice: 'Назначь на сегодня самое скучное дело — оно пойдёт легче обычного.',
+        warning: 'Не путай спокойствие с прокрастинацией: диван тоже зелёный.',
+        energy: 70, focus: 95, luck: 75
+      },
+      blue: {
+        name: 'Синий',
+        accent: 'var(--blue)',
+        mood: 'сосредоточенное — хочется, чтобы никто не трогал минут двадцать',
+        forecast: 'Идеальный день, чтобы разобраться в сложной теме. Задача, которая не решалась неделю, сегодня щёлкнет как орех. Люди потянутся к тебе за советом — сегодня ты звучишь убедительно.',
+        advice: 'Отключи уведомления на 25 минут — успеешь больше, чем за весь вечер.',
+        warning: 'Не уходи в себя слишком глубоко: обед и друзья — тоже часть дня.',
+        energy: 55, focus: 95, luck: 65
+      },
+      purple: {
+        name: 'Фиолетовый',
+        accent: 'var(--purple)',
+        mood: 'вдохновенное — немного волшебное, немного странное',
+        forecast: 'Лучший день для сочинения, рисунка и оформления проекта. Идея, которая казалась глупой, окажется той самой. Встреча с человеком в фиолетовом — к приятному сюрпризу.',
+        advice: 'Начни с самого творческого предмета — дальше пойдёт по накатанной.',
+        warning: 'Не переусердствуй с акцентами: фиолетовый хорош дозированно.',
+        energy: 65, focus: 70, luck: 85
+      }
+    };
+
+    const horoCard = document.getElementById('horo-card');
+    const horoChips = document.querySelectorAll('.horo__chip');
+
+    function renderHoro(key) {
+      const d = HOROSCOPE[key];
+      if (!d) return;
+
+      horoCard.dataset.key = key;
+      horoCard.style.setProperty('--accent', d.accent);
+
+      const bars = [
+        ['Энергия', d.energy],
+        ['Концентрация', d.focus],
+        ['Удача', d.luck]
+      ].map(([label, val]) => `
+        <div class="horo__bar">
+          <div class="horo__bar-label"><span>${label}</span><span>${val}%</span></div>
+          <div class="horo__bar-track">
+            <div class="horo__bar-fill" data-val="${val}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      horoCard.innerHTML = `
+        <div class="horo__card-head">
+          <span class="horo__dot"></span>
+          <div>
+            <div class="horo__label">Цвет дня · прогноз на сегодня</div>
+            <h3>${d.name}</h3>
+          </div>
+        </div>
+        <div class="horo__mood">
+          <span class="horo__mood-label">Настроение</span>
+          <span class="horo__mood-text">${d.mood}</span>
+        </div>
+        <p class="horo__forecast">${d.forecast}</p>
+        <div class="horo__bars">${bars}</div>
+        <div class="horo__tips">
+          <div class="horo__tip horo__tip--do"><strong>Совет дня</strong>${d.advice}</div>
+          <div class="horo__tip horo__tip--warn"><strong>Осторожно</strong>${d.warning}</div>
+        </div>
+      `;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          horoCard.querySelectorAll('.horo__bar-fill').forEach(el => {
+            el.style.width = el.dataset.val + '%';
+          });
+        });
+      });
+
+      horoChips.forEach(chip => {
+        chip.classList.toggle('is-active', chip.dataset.key === key);
+      });
+    }
+
+    horoChips.forEach(chip => {
+      chip.addEventListener('click', () => renderHoro(chip.dataset.key));
+    });
+
+    document.getElementById('horo-random').addEventListener('click', () => {
+      const keys = Object.keys(HOROSCOPE);
+      let next = keys[Math.floor(Math.random() * keys.length)];
+      while (next === horoCard.dataset.key) {
+        next = keys[Math.floor(Math.random() * keys.length)];
+      }
+      renderHoro(next);
+    });
+
+    renderHoro('green');
+  </script>
 
 </body>
 </html>
